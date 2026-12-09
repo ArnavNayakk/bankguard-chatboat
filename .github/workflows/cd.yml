@@ -8,10 +8,11 @@
 # the verified commit, and run scripts/deploy_ec2.sh, which runs `docker compose up -d --build`,
 # health-checks the app and rolls back automatically if it is not healthy.
 #
-# Repository secrets (Settings -> Secrets and variables -> Actions):
-#   EC2_HOST         public IP (or DNS name) of the instance
-#   EC2_SSH_KEY      private SSH key allowed to log in (a dedicated deploy key is recommended)
-#   EC2_KNOWN_HOSTS  optional but recommended: output of `ssh-keyscan -H <EC2_HOST>`, pins the server identity
+# Settings -> Secrets and variables -> Actions:
+#   EC2_SSH_KEY      (secret)  private SSH key allowed to log in (a dedicated deploy key is recommended)
+#   EC2_HOST         (secret or variable) public IP or DNS name of the instance; an IP is not secret
+#   EC2_KNOWN_HOSTS  (secret, optional) output of `ssh-keyscan -H <EC2_HOST>`, pins the server identity;
+#                    without it the server key is fetched on each run (trust on first use, with a warning)
 # Repository variables (optional): EC2_USER (default ubuntu), EC2_APP_DIR (default bankguard, in the home dir)
 # Until EC2_HOST and EC2_SSH_KEY are set, the workflow skips itself with a notice instead of failing.
 name: cd
@@ -46,14 +47,14 @@ jobs:
       - name: Check the deployment settings
         id: cfg
         env:
-          HOST: ${{ secrets.EC2_HOST }}
+          HOST: ${{ secrets.EC2_HOST || vars.EC2_HOST }}
           KEY: ${{ secrets.EC2_SSH_KEY }}
         run: |
           if [ -n "$HOST" ] && [ -n "$KEY" ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "ok=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Deployment skipped: set the EC2_HOST and EC2_SSH_KEY secrets to enable it (docs/DEPLOY_EC2.md)."
+            echo "::notice::Deployment skipped: set EC2_HOST (secret or variable) and the EC2_SSH_KEY secret (docs/DEPLOY_EC2.md)."
           fi
 
       - name: Decide which commit to deploy
@@ -75,7 +76,7 @@ jobs:
       - name: Prepare SSH
         if: steps.cfg.outputs.ok == 'true'
         env:
-          HOST: ${{ secrets.EC2_HOST }}
+          HOST: ${{ secrets.EC2_HOST || vars.EC2_HOST }}
           KEY: ${{ secrets.EC2_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
         run: |
@@ -92,7 +93,7 @@ jobs:
       - name: Deploy over SSH (health-checked, automatic rollback)
         if: steps.cfg.outputs.ok == 'true'
         env:
-          HOST: ${{ secrets.EC2_HOST }}
+          HOST: ${{ secrets.EC2_HOST || vars.EC2_HOST }}
           USER_NAME: ${{ vars.EC2_USER || 'ubuntu' }}
           SHA: ${{ steps.rev.outputs.sha }}
           DIR: ${{ steps.rev.outputs.dir }}
