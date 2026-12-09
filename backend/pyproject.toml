@@ -44,6 +44,9 @@ include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Tests share helpers via `from tests.conftest import ...`; put backend/ on sys.path so this works with plain
+# `pytest` (CI) as well as `python -m pytest` (which adds the current directory implicitly).
+pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = [
