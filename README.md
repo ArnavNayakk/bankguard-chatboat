@@ -18,7 +18,9 @@ docker compose up --build
 **On a server** (for example an AWS EC2 instance, `t3.medium` or larger, Ubuntu with Docker installed): copy
 the project, create `.env` with a strong `BANKGUARD_ADMIN_TOKEN`, set `BANKGUARD_APP_ENV=demo` and
 `BANKGUARD_UI_PORT=80`, then run `docker compose up -d --build`. Open port 80 (and 443 if you add HTTPS) in the
-security group, to your own IP first.
+security group, to your own IP first. [docs/DEPLOY_EC2.md](docs/DEPLOY_EC2.md) is the step-by-step guide, including
+continuous deployment: after CI passes on `main`, GitHub Actions SSHes to the instance, updates the code and runs
+`docker compose up`, rolling back automatically if the new version is unhealthy.
 
 No API key is needed. The default model is a deterministic offline mock, always labelled `mock`. For a
 real model, point `BANKGUARD_LLM_PRIMARY_*` at any OpenAI-compatible endpoint. Local Ollama with
@@ -74,7 +76,8 @@ cd ../frontend && npm test && npm run e2e                 # component tests + Pl
 - **Token streaming.** Deliberately not built: a figure cannot be shown before it is validated
   (docs/SCALABILITY.md §4). The stream carries stage progress only.
 - **A demo video.** It has to be recorded by the owner; docs/DEMO_SCRIPT.md is the script.
-- **The CI workflow has not run on GitHub yet.** Every command it runs was executed locally.
+- **CD has not run against a real EC2 instance yet.** Its deploy script was tested in a Linux container playing
+  the instance (good deploy and automatic rollback). CI runs on GitHub.
 
 ## What I would do next
 
@@ -102,7 +105,7 @@ The full list, with why each matters and how it is detected, is in [docs/KNOWN_L
 ## Documents
 
 [ARCHITECTURE](docs/ARCHITECTURE.md) · [DESIGN_DECISIONS](docs/DESIGN_DECISIONS.md) ·
-[SECURITY](docs/SECURITY.md) · [EVALUATION](docs/EVALUATION.md) · [SCALABILITY](docs/SCALABILITY.md) ·
+[SECURITY](docs/SECURITY.md) · [EVALUATION](docs/EVALUATION.md) · [SCALABILITY](docs/SCALABILITY.md) · [DEPLOY_EC2](docs/DEPLOY_EC2.md) ·
 [API](docs/API.md) · [ASSUMPTIONS](docs/ASSUMPTIONS.md) · [KNOWN_LIMITATIONS](docs/KNOWN_LIMITATIONS.md) ·
 [DEMO_SCRIPT](docs/DEMO_SCRIPT.md) · [INTERVIEW_PREPARATION](docs/INTERVIEW_PREPARATION.md) ·
 [frontend](frontend/README.md) · [evaluation cases](evaluations/README.md)
