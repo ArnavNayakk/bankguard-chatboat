@@ -41,5 +41,6 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/e2e/.state/
 
-# --- local working notes (kept on this machine, not published) ---
+# --- local working notes and server deploy state (not published) ---
 /PROGRESS.md
+/.deployed-sha
