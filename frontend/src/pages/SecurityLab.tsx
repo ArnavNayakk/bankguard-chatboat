@@ -99,7 +99,7 @@ export function SecurityLabPage() {
           <StatCard label="Last batch" value={`${results.data.passed}/${results.data.total}`} hint="scenarios passed" tone={failedCount ? 'red' : 'green'} />
           <StatCard label="Failed" value={failedCount} tone={failedCount ? 'red' : 'green'} />
           <StatCard label="Assertions" value={(results.data.results ?? []).reduce((a, r) => a + r.assertions.length, 0)} />
-          <StatCard label="Batch" value={<span className="font-mono text-base">{results.data.batch_id}</span>} />
+          <StatCard label="Batch" value={<span className="font-mono text-sm">{results.data.batch_id}</span>} />
         </div>
       )}
       {scenarios.isPending ? (

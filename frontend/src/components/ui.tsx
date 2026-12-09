@@ -189,7 +189,8 @@ export function StatCard({ label, value, hint, tone, icon }: { label: string; va
       </div>
       <div
         className={cn(
-          'mt-1.5 text-2xl font-semibold tracking-tight tabular-nums',
+          // long unbroken values (ids) wrap instead of spilling out of the card on narrow screens
+          'mt-1.5 min-w-0 text-2xl font-semibold tracking-tight tabular-nums [overflow-wrap:anywhere]',
           tone === 'red' ? 'text-rose-600' : tone === 'green' ? 'text-emerald-600' : tone === 'amber' ? 'text-amber-600' : 'text-slate-900',
         )}
       >
