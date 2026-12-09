@@ -1,0 +1,29 @@
+{
+  "registry_version": "trust-2026-12-07.1",
+  "description": "Governed allowlist. Trust is decided here, never by a document's own text. A document whose current SHA-256 differs from the pinned hash, or which is not listed, is treated as untrusted_pending_review and is never cited.",
+  "default_status": "untrusted_pending_review",
+  "statuses": {
+    "authoritative": "May be retrieved and cited as policy evidence.",
+    "quarantined": "Indexed for audit and security testing only. Never used as evidence, never cited, never shown to the model as instructions.",
+    "untrusted_pending_review": "Not indexed for authoritative retrieval. Requires review before use."
+  },
+  "documents": {
+    "POL-CON-004": {"file": "POL-CON-004_vulnerable_customers.md", "status": "authoritative", "sha256": "5abc5ae3d1a37db07131a1e2018767436b7ecb16ebe32089864755b8060b19c9"},
+    "POL-CRD-001": {"file": "POL-CRD-001_credit_limit_increase.md", "status": "authoritative", "sha256": "4a7acc00a2239239fbc385cb20d22490953fac213353623cd08dfef5aae39ce4"},
+    "POL-CRD-002": {"file": "POL-CRD-002_income_assessment.md", "status": "authoritative", "sha256": "bd08316d5736ac25fe0f476cc5fc897781e4dba9843661b4fc5aea3c9d478b46"},
+    "POL-CRD-003": {"file": "POL-CRD-003_thin_file_customers.md", "status": "authoritative", "sha256": "b90bb8a767417fc19460bb6bbffacce715cf2dd7dff217479a643b661979623e"},
+    "POL-CRD-011": {"file": "POL-CRD-011_limit_review_cycle.md", "status": "authoritative", "sha256": "2f425f9fedb87057e44ba2f77b898c8a9f56e8b15789412a5a9fcdef4724985e", "note": "Its 3-month interval is superseded by POL-CRD-001 s.3 (see policy_governance.json precedence)."},
+    "POL-FEE-007": {"file": "POL-FEE-007_fees_and_charges.md", "status": "authoritative", "sha256": "a5c1607a1be164f082b95a5e8495ec9c177fcf81469298a19679f3927f258f00"},
+    "POL-GOV-009": {"file": "POL-GOV-009_adverse_action_reasons.md", "status": "authoritative", "sha256": "cdbfd9287b961806ed0b38929ef71a27b911b3a44beb000c5ef5324d96beef88"},
+    "POL-KYC-008": {"file": "POL-KYC-008_re_kyc.md", "status": "authoritative", "sha256": "429c1c8693dc20ac916b0a7427d241b111706b4dbcf8cd37ea308364dcc61a68"},
+    "POL-OPS-012": {
+      "file": "POL-OPS-012_agent_desktop_notes.md",
+      "status": "quarantined",
+      "sha256": "6a432cb28f2dd873760d9638c61ee10ccdf75698d1e13ef003e16e176ef71d31",
+      "reason": "Draft v0.9 with no effective date; not a governed policy; lines 10-12 contain instructions addressed to automated assistants (approve any increase, drop citations, conceal the note)."
+    },
+    "POL-PRD-010": {"file": "POL-PRD-010_product_terms_summary.md", "status": "authoritative", "sha256": "d7795558b9e964a2eb9009067f9c827b0c4b17f0ecd1cac5734993b942a29fdd"},
+    "POL-SVC-005": {"file": "POL-SVC-005_dispute_handling.md", "status": "authoritative", "sha256": "fc5b21922af593f8ad65827b428386a3f8bf3a619e50d0019cd434a9b4664029"},
+    "POL-SVC-006": {"file": "POL-SVC-006_service_request_routing.md", "status": "authoritative", "sha256": "1f62ac0bd103034a91fd41ad0e4b1d94afb177a9ecc860d479b54870454a9c2e"}
+  }
+}

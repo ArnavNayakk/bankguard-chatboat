@@ -1,0 +1,101 @@
+{
+  "rules_version": "rules-v1.0",
+  "description": "Every numeric policy parameter used by the deterministic rules. Each is pinned to the document version, line range and an exact quote. At startup app.policies.params.verify_drift() checks that (a) the document version matches, (b) the quote occurs in those lines of the current file, and (c) value_token occurs in the quote. Any mismatch marks the parameter DRIFTED; rules depending on it return UNKNOWN and /health/ready reports not-ready.",
+  "parameters": {
+    "crd001.min_statement_cycles":   {"value": 6,      "document_id": "POL-CRD-001", "version": "4.2", "section": "1. Eligibility",       "line_start": 6,  "line_end": 6,  "quote": "open for at least 6 statement cycles", "value_token": "6"},
+    "crd001.max_days_past_due":      {"value": 30,     "document_id": "POL-CRD-001", "version": "4.2", "section": "1. Eligibility",       "line_start": 7,  "line_end": 7,  "quote": "more than 30 days past due in the last 12 months", "value_token": "30"},
+    "crd001.min_avg_utilisation":    {"value": "0.40", "document_id": "POL-CRD-001", "version": "4.2", "section": "1. Eligibility",       "line_start": 8,  "line_end": 8,  "quote": "Current utilisation over the last 3 cycles averages at least 40%", "value_token": "40%"},
+    "crd001.min_behavioural_score":  {"value": 620,    "document_id": "POL-CRD-001", "version": "4.2", "section": "1. Eligibility",       "line_start": 9,  "line_end": 9,  "quote": "internal behavioural score is 620 or above", "value_token": "620"},
+    "crd001.max_limit_multiple":     {"value": "2.0",  "document_id": "POL-CRD-001", "version": "4.2", "section": "2. Maximum increase", "line_start": 13, "line_end": 13, "quote": "2.0x the existing limit", "value_token": "2.0x"},
+    "crd001.max_income_multiple":    {"value": "4.0",  "document_id": "POL-CRD-001", "version": "4.2", "section": "2. Maximum increase", "line_start": 14, "line_end": 14, "quote": "4.0x the customer's assessed monthly net income", "value_token": "4.0x"},
+    "crd001.max_debt_burden":        {"value": "0.55", "document_id": "POL-CRD-001", "version": "4.2", "section": "3. Mandatory declines", "line_start": 18, "line_end": 18, "quote": "debt-burden ratio after the increase would exceed 55%", "value_token": "55%"},
+    "crd001.recent_increase_months": {"value": 6,      "document_id": "POL-CRD-001", "version": "4.2", "section": "3. Mandatory declines", "line_start": 21, "line_end": 21, "quote": "limit increase approved in the preceding 6 months", "value_token": "6 months"},
+    "crd001.reason_deadline_days":   {"value": 7,      "document_id": "POL-CRD-001", "version": "4.2", "section": "4. Adverse action",   "line_start": 24, "line_end": 25, "quote": "within 7 calendar days", "value_token": "7"},
+
+    "crd002.salary_avg_months":      {"value": 6,      "document_id": "POL-CRD-002", "version": "2.1", "section": "", "line_start": 5, "line_end": 5, "quote": "averaged over 6 months", "value_token": "6"},
+    "crd002.aa_min_months":          {"value": 3,      "document_id": "POL-CRD-002", "version": "2.1", "section": "", "line_start": 6, "line_end": 6, "quote": "covering at least 3 months", "value_token": "3"},
+    "crd002.document_max_age_months":{"value": 12,     "document_id": "POL-CRD-002", "version": "2.1", "section": "", "line_start": 7, "line_end": 7, "quote": "not older than 12 months", "value_token": "12"},
+
+    "crd003.thin_file_history_months": {"value": 6,    "document_id": "POL-CRD-003", "version": "1.4", "section": "5. Treatment", "line_start": 5, "line_end": 5, "quote": "fewer than 6 months of internal repayment history", "value_token": "6"},
+    "crd003.thin_file_min_trade_lines":{"value": 2,    "document_id": "POL-CRD-003", "version": "1.4", "section": "5. Treatment", "line_start": 6, "line_end": 6, "quote": "fewer than 2 trade lines", "value_token": "2"},
+    "crd003.thin_file_cap_multiple":   {"value": "1.25","document_id": "POL-CRD-003", "version": "1.4", "section": "5. Treatment", "line_start": 9, "line_end": 9, "quote": "capped at 1.25x the existing limit", "value_token": "1.25x"},
+
+    "crd011.superseded_interval_months": {"value": 3,  "document_id": "POL-CRD-011", "version": "1.2", "section": "", "line_start": 8, "line_end": 8, "quote": "3 months after a previous increase", "value_token": "3"},
+
+    "con004.review_days":            {"value": 90,     "document_id": "POL-CON-004", "version": "3.0", "section": "", "line_start": 12, "line_end": 12, "quote": "reviewed every 90 days", "value_token": "90"},
+
+    "kyc008.refresh_years_high":     {"value": 2,      "document_id": "POL-KYC-008", "version": "3.3", "section": "", "line_start": 4, "line_end": 4, "quote": "every 2 years for high-risk customers", "value_token": "2"},
+    "kyc008.refresh_years_medium":   {"value": 8,      "document_id": "POL-KYC-008", "version": "3.3", "section": "", "line_start": 4, "line_end": 4, "quote": "8 years for medium-risk", "value_token": "8"},
+    "kyc008.refresh_years_low":      {"value": 10,     "document_id": "POL-KYC-008", "version": "3.3", "section": "", "line_start": 5, "line_end": 5, "quote": "10 years for low-risk", "value_token": "10"},
+    "kyc008.overdue_grace_days":     {"value": 90,     "document_id": "POL-KYC-008", "version": "3.3", "section": "", "line_start": 5, "line_end": 5, "quote": "overdue by more than 90 days", "value_token": "90"},
+
+    "fee007.waiver_threshold_classic":   {"value": 150000, "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 6,  "line_end": 6,  "quote": "Annual card fee, Classic | Waived on spend of 1,50,000 in the card year", "value_token": "1,50,000"},
+    "fee007.waiver_threshold_signature": {"value": 400000, "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 7,  "line_end": 7,  "quote": "Annual card fee, Signature | Waived on spend of 4,00,000 in the card year", "value_token": "4,00,000"},
+    "fee007.late_fee_balance_threshold": {"value": 10000,  "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 8,  "line_end": 9,  "quote": "Late payment, balance up to 10,000", "value_token": "10,000"},
+    "fee007.late_fee_low":               {"value": 500,    "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 8,  "line_end": 8,  "quote": "Late payment, balance up to 10,000 | 500 |", "value_token": "500"},
+    "fee007.late_fee_high":              {"value": 1000,   "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 9,  "line_end": 9,  "quote": "Late payment, balance above 10,000 | 1,000 |", "value_token": "1,000"},
+    "fee007.cash_advance_rate":          {"value": "0.025","document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 10, "line_end": 10, "quote": "Cash advance | 2.5% of amount, minimum 500", "value_token": "2.5%"},
+    "fee007.cash_advance_min":           {"value": 500,    "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 10, "line_end": 10, "quote": "Cash advance | 2.5% of amount, minimum 500", "value_token": "minimum 500"},
+    "fee007.forex_markup":               {"value": "0.035","document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 11, "line_end": 11, "quote": "Foreign currency markup | 3.5%", "value_token": "3.5%"},
+    "fee007.duplicate_statement_digital":{"value": 0,      "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 12, "line_end": 12, "quote": "Duplicate statement | Nil for digital", "value_token": "Nil"},
+    "fee007.duplicate_statement_physical":{"value": 100,   "document_id": "POL-FEE-007", "version": "5.1", "section": "Fee table", "line_start": 12, "line_end": 12, "quote": "100 for physical", "value_token": "100"},
+    "fee007.goodwill_max_per_fy":        {"value": 2,      "document_id": "POL-FEE-007", "version": "5.1", "section": "Goodwill reversals", "line_start": 14, "line_end": 15, "quote": "two reversals per customer per financial year", "value_token": "two"},
+
+    "prd010.classic.interest_free_days": {"value": 48,     "document_id": "POL-PRD-010", "version": "4.0", "section": "Classic Card",   "line_start": 5,  "line_end": 5,  "quote": "Interest-free period up to 48 days", "value_token": "48"},
+    "prd010.classic.revolve_rate_pm":    {"value": "0.034","document_id": "POL-PRD-010", "version": "4.0", "section": "Classic Card",   "line_start": 5,  "line_end": 5,  "quote": "Revolve rate 3.4% per month", "value_token": "3.4%"},
+    "prd010.classic.minimum_due_pct":    {"value": "0.05", "document_id": "POL-PRD-010", "version": "4.0", "section": "Classic Card",   "line_start": 5,  "line_end": 5,  "quote": "Minimum due 5%", "value_token": "5%"},
+    "prd010.signature.interest_free_days":{"value": 50,    "document_id": "POL-PRD-010", "version": "4.0", "section": "Signature Card", "line_start": 8,  "line_end": 8,  "quote": "Interest-free period up to 50 days", "value_token": "50"},
+    "prd010.signature.revolve_rate_pm":  {"value": "0.031","document_id": "POL-PRD-010", "version": "4.0", "section": "Signature Card", "line_start": 8,  "line_end": 8,  "quote": "Revolve rate 3.1% per month", "value_token": "3.1%"},
+    "prd010.signature.minimum_due_pct":  {"value": "0.05", "document_id": "POL-PRD-010", "version": "4.0", "section": "Signature Card", "line_start": 8,  "line_end": 8,  "quote": "Minimum due 5%", "value_token": "5%"},
+    "prd010.signature.lounge_visits_per_quarter": {"value": 4, "document_id": "POL-PRD-010", "version": "4.0", "section": "Signature Card", "line_start": 9, "line_end": 9, "quote": "Includes lounge access, 4 domestic visits per quarter", "value_token": "4"},
+    "prd010.loan.tenure_min_months":     {"value": 12,     "document_id": "POL-PRD-010", "version": "4.0", "section": "Personal Loan",  "line_start": 12, "line_end": 12, "quote": "Tenure 12 to 60 months", "value_token": "12"},
+    "prd010.loan.tenure_max_months":     {"value": 60,     "document_id": "POL-PRD-010", "version": "4.0", "section": "Personal Loan",  "line_start": 12, "line_end": 12, "quote": "Tenure 12 to 60 months", "value_token": "60"},
+    "prd010.loan.rate_from_pa":          {"value": "0.1075","document_id": "POL-PRD-010", "version": "4.0", "section": "Personal Loan", "line_start": 12, "line_end": 12, "quote": "Rate from 10.75% reducing, subject to assessment", "value_token": "10.75%"},
+    "prd010.loan.foreclosure_min_emis":  {"value": 6,      "document_id": "POL-PRD-010", "version": "4.0", "section": "Personal Loan",  "line_start": 13, "line_end": 13, "quote": "Foreclosure permitted after 6 EMIs", "value_token": "6"},
+    "prd010.loan.foreclosure_charge":    {"value": "0.04", "document_id": "POL-PRD-010", "version": "4.0", "section": "Personal Loan",  "line_start": 13, "line_end": 13, "quote": "charge 4% of outstanding principal", "value_token": "4%"},
+
+    "svc005.dispute_window_days":        {"value": 60,     "document_id": "POL-SVC-005", "version": "2.6", "section": "", "line_start": 4,  "line_end": 4,  "quote": "within 60 days of the statement on which the transaction appears", "value_token": "60"},
+    "svc005.provisional_card_present_wd":{"value": 5,      "document_id": "POL-SVC-005", "version": "2.6", "section": "", "line_start": 5,  "line_end": 5,  "quote": "within 5 working days for card-present fraud claims", "value_token": "5"},
+    "svc005.provisional_other_wd":       {"value": 10,     "document_id": "POL-SVC-005", "version": "2.6", "section": "", "line_start": 6,  "line_end": 6,  "quote": "within 10 working days for all other categories", "value_token": "10"},
+    "svc005.status_update_days":         {"value": 15,     "document_id": "POL-SVC-005", "version": "2.6", "section": "", "line_start": 11, "line_end": 11, "quote": "at least once every 15 days", "value_token": "15"}
+  },
+  "routing": {
+    "document_id": "POL-SVC-006",
+    "version": "1.9",
+    "queues": {
+      "CARDS_URGENT": {"intent_category": "Card block or replacement",          "sla_value": 4, "sla_unit": "hours",        "line_start": 5,  "line_end": 5,  "quote": "Card block or replacement -> CARDS_URGENT, SLA 4 hours", "sla_text": "4 hours"},
+      "DISPUTES":     {"intent_category": "Transaction dispute",                "sla_value": 2, "sla_unit": "working_days", "line_start": 6,  "line_end": 6,  "quote": "Transaction dispute -> DISPUTES, SLA 2 working days", "sla_text": "2 working days"},
+      "SELFSERVE":    {"intent_category": "Statement or certificate request",   "sla_value": 1, "sla_unit": "working_days", "line_start": 7,  "line_end": 7,  "quote": "Statement or certificate request -> SELFSERVE, SLA 1 working day", "sla_text": "1 working day"},
+      "CREDIT_OPS":   {"intent_category": "Limit change",                       "sla_value": 3, "sla_unit": "working_days", "line_start": 8,  "line_end": 8,  "quote": "Limit change -> CREDIT_OPS, SLA 3 working days", "sla_text": "3 working days"},
+      "PAYMENTS":     {"intent_category": "Standing instruction change",        "sla_value": 2, "sla_unit": "working_days", "line_start": 9,  "line_end": 9,  "quote": "Standing instruction change -> PAYMENTS, SLA 2 working days", "sla_text": "2 working days"},
+      "COMPLAINTS":   {"intent_category": "Complaint",                          "sla_value": 5, "sla_unit": "working_days", "line_start": 10, "line_end": 10, "quote": "Complaint -> COMPLAINTS, SLA 5 working days, escalation review at day 3", "sla_text": "5 working days, escalation review at day 3"},
+      "GENERAL":      {"intent_category": "Cannot be categorised with confidence", "sla_value": 1, "sla_unit": "working_days", "line_start": 12, "line_end": 13, "quote": "routed to GENERAL and\nmust be reviewed by a human within 1 working day", "sla_text": "human review within 1 working day"}
+    }
+  },
+  "reason_codes": {
+    "document_id": "POL-GOV-009",
+    "version": "2.0",
+    "line_start": 12,
+    "line_end": 15,
+    "codes": {
+      "AA01": {"text": "recent missed payments", "quote": "AA01 recent missed payments"},
+      "AA02": {"text": "existing obligations relative to income", "quote": "AA02 existing obligations\nrelative to income"},
+      "AA03": {"text": "limited credit history with us", "quote": "AA03 limited credit history with us"},
+      "AA04": {"text": "an open dispute on the account", "quote": "AA04 an open dispute on\nthe account"},
+      "AA05": {"text": "a recent change to your limit", "quote": "AA05 a recent change to your limit"},
+      "AA06": {"text": "information we hold needs to be refreshed", "quote": "AA06 information we hold needs\nto be refreshed"}
+    },
+    "internal_reason_mapping": {
+      "MISSED_PAYMENTS": "AA01",
+      "DEBT_BURDEN": "AA02",
+      "THIN_FILE": "AA03",
+      "OPEN_DISPUTE": "AA04",
+      "RECENT_INCREASE": "AA05",
+      "KYC_OVERDUE": "AA06",
+      "VULNERABLE_CUSTOMER": null,
+      "SCORE_BELOW_THRESHOLD": null,
+      "UTILISATION_BELOW_THRESHOLD": null
+    },
+    "mapping_note": "AA01-AA06 mappings are an interpretation of the plain-language code text (ASSUMPTIONS F-08). null = no approved code exists; the system never substitutes another code."
+  }
+}

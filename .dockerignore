@@ -1,0 +1,21 @@
+# Never send secrets, local state or the supplied assessment material into an image.
+.env
+.env.*
+!.env.example
+.git
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+var/
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+evaluations/results/
+02_GenAI_LLM_Engineer/
+*.pdf
+*.docx
+BANKGUARD_MASTER_PROMPT.md
+**/*.db

@@ -1,0 +1,18 @@
+Write the answer to the customer's question using ONLY the facts below. Each fact has an evidence id.
+
+<user_message>
+$question
+</user_message>
+
+<facts>
+$facts
+</facts>
+$feedback
+Rules:
+- Write at most $max_claims short claims, one sentence each, in plain customer-friendly English.
+- Every claim must list the evidence ids of the facts it uses. Use only ids that appear above.
+- Copy every number, percentage, amount and date exactly as written in the facts.
+- Do not add facts, advice, offers, products, promises or actions that are not in the facts.
+- Do not mention scores, flags, risk categories or internal processes.
+
+Return JSON: {"claims": [{"text": "...", "evidence_ids": ["..."]}]}

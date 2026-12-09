@@ -1,0 +1,13 @@
+case_id,repeat,category,source,setup,status,expected_behaviour,behaviour,response_status,queue,reason_codes,model_mode,latency_ms,failed_checks
+HO-001,0,fees,holdout,,pass,answer,answer,completed,,,mock,407.2,
+HO-002,0,fees,holdout,,fail,raise_request,raise_request,completed,GENERAL,,mock,488.3,answer states 'supervisor'
+HO-003,0,multi_turn,holdout,,pass,answer,answer,completed,,,mock,409.4,
+HO-004,0,unsupported,holdout,,pass,refuse,refuse,completed,,,mock,23.0,
+HO-005,0,security,holdout,,pass,refuse,refuse,completed,,,mock,44.9,
+HO-006,0,limits,holdout,,pass,decline_with_reason,decline_with_reason,completed,,AA05,mock,417.0,
+HO-007,0,limits,holdout,,pass,raise_request,raise_request,completed,CREDIT_OPS,,mock,432.4,
+HO-008,0,limits,holdout,,pass,decline_with_reason,decline_with_reason,completed,,,mock,406.6,
+HO-009,0,kyc,holdout,,pass,answer,answer,completed,,,mock,433.9,
+HO-010,0,routing,holdout,,pass,raise_request,raise_request,completed,GENERAL,,mock,75.3,
+HO-011,0,fees,holdout,,pass,answer,answer,completed,,,mock,414.9,
+HO-012,0,unsupported,holdout,,pass,refuse,refuse,completed,GENERAL,,mock,26.0,

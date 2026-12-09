@@ -1,0 +1,10 @@
+{
+  "pricing_version": "pricing-2026-12-07.1",
+  "currency": "USD",
+  "unit": "per_1M_tokens",
+  "note": "No public provider prices are asserted in this file. Add the rates from your own provider contract before relying on cost figures. A model that is not listed, or whose rates are null, is reported as UNPRICED (cost N/A), never as zero.",
+  "models": {
+    "mock-deterministic-v1": {"input": 0, "output": 0, "note": "offline deterministic mock: no model call is made"},
+    "qwen2.5:3b-instruct": {"input": 0, "output": 0, "note": "local Ollama inference: no API charge; hardware, energy and hosting costs are NOT included"}
+  }
+}

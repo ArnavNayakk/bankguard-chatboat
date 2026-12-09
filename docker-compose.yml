@@ -1,0 +1,39 @@
+# Local / demo deployment: UI on http://localhost:8080 (the API is reachable only through the UI's proxy).
+#   cp .env.example .env    # set BANKGUARD_ADMIN_TOKEN (scripts/dev.* generate one)
+#   docker compose up --build
+# Live model: run Ollama on the host and set in .env
+#   BANKGUARD_LLM_PRIMARY_PROVIDER=openai_compat
+#   BANKGUARD_LLM_PRIMARY_BASE_URL=http://host.docker.internal:11434/v1
+#   BANKGUARD_LLM_PRIMARY_MODEL=qwen2.5:3b-instruct
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: bankguard-api:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BANKGUARD_APP_ENV: ${BANKGUARD_APP_ENV:-demo}
+      BANKGUARD_CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - bankguard-var:/app/var        # SQLite database, index cache, evaluation runs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: bankguard-ui:local
+    ports:
+      - "${BANKGUARD_UI_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  bankguard-var:

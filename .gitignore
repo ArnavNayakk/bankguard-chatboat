@@ -1,0 +1,45 @@
+# --- Original supplied assessment material: never modified, not redistributed by default ---
+/02_GenAI_LLM_Engineer/
+/*.pdf
+/*.docx
+/BANKGUARD_MASTER_PROMPT.md
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+
+# --- runtime state (databases, indexes, eval sandboxes, model caches) ---
+/var/
+*.db
+*.db-wal
+*.db-shm
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+
+# --- node ---
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/*.tsbuildinfo
+
+# --- misc ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/.state/
+
+# --- local working notes (kept on this machine, not published) ---
+/PROGRESS.md

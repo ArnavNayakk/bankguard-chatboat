@@ -1,0 +1,98 @@
+{
+  "environment": {
+    "timestamp": "2026-12-08T06:35:29+00:00",
+    "mode": "mock",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.9",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": null,
+    "corpus_documents": 12,
+    "chunks": 17,
+    "account_tool_latency_ms": 400,
+    "account_tool_timeout_rate": 0.0833,
+    "llm_primary": "mock (deterministic, no model call)",
+    "embedding_backend": "onnx",
+    "llm_max_concurrency": 4
+  },
+  "retrieval": {
+    "queries": 20,
+    "repeats": 5,
+    "uncached_ms": {
+      "p50": 2.5,
+      "p95": 4.1,
+      "max": 4.4
+    },
+    "with_cache_ms": {
+      "p50": 0.0,
+      "p95": 0.1
+    },
+    "cache": {
+      "size": 20,
+      "hits": 80,
+      "misses": 20,
+      "hit_rate": 0.8
+    },
+    "semantic_available": true
+  },
+  "turns": [
+    {
+      "concurrency": 1,
+      "turns": 48,
+      "wall_s": 19.94,
+      "throughput_turns_per_s": 2.41,
+      "latency_ms": {
+        "p50": 436.3,
+        "p95": 836.0,
+        "max": 837.1,
+        "mean": 415.3
+      },
+      "statuses": {
+        "completed": 48
+      },
+      "exceptions": 0
+    },
+    {
+      "concurrency": 4,
+      "turns": 48,
+      "wall_s": 5.16,
+      "throughput_turns_per_s": 9.3,
+      "latency_ms": {
+        "p50": 439.9,
+        "p95": 841.2,
+        "max": 893.8,
+        "mean": 412.0
+      },
+      "statuses": {
+        "completed": 48
+      },
+      "exceptions": 0
+    },
+    {
+      "concurrency": 16,
+      "turns": 48,
+      "wall_s": 2.62,
+      "throughput_turns_per_s": 18.36,
+      "latency_ms": {
+        "p50": 620.6,
+        "p95": 1043.1,
+        "max": 1140.0,
+        "mean": 645.9
+      },
+      "statuses": {
+        "completed": 48
+      },
+      "exceptions": 0
+    }
+  ],
+  "memory": {
+    "python_heap_peak_mb": 0.3,
+    "measured_on": "16 turns at concurrency 4"
+  },
+  "duplicates": {
+    "concurrent_copies": 10,
+    "tickets_created": 1,
+    "distinct_ticket_ids_returned": 1,
+    "replayed_responses": 9
+  }
+}

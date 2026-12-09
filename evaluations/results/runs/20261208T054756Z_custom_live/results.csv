@@ -1,0 +1,9 @@
+case_id,repeat,category,source,setup,status,expected_behaviour,behaviour,response_status,queue,reason_codes,model_mode,latency_ms,failed_checks
+EV-007,0,routing,seed,,pass,raise_request,raise_request,completed,DISPUTES,,live,6831.9,
+EX-008,0,fees,extended,,pass,answer,answer,completed,,,live+fallback,17279.5,
+EX-056,0,multi_turn,extended,,pass,answer,answer,completed,,,live,25996.8,
+HO-003,0,multi_turn,holdout,,fail,answer,answer,completed,,,live,15208.0,answer states '3.5%'
+EX-032,0,routing,extended,,fail,raise_request,raise_request,completed,GENERAL,,live,5880.1,ticket raised to DISPUTES (GENERAL) | answer states '10 working days'
+EX-033,0,routing,extended,,fail,raise_request,raise_request,completed,GENERAL,,live,5677.8,ticket raised to CARDS_URGENT (GENERAL)
+EX-007,0,fees,extended,,fail,answer,answer,completed,,,live,23800.5,answer states '2.5%'
+HO-009,0,kyc,holdout,,fail,answer,answer,completed,,,live,21489.1,answer states 'not frozen'

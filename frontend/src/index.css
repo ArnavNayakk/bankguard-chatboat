@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Design tokens. Dark navy chrome, white/slate content, one restrained teal accent; status colours are
+   reserved for state (emerald ok, amber warning, rose error, sky info) and always carry a label. */
+@theme {
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --color-navy-950: #08111f;
+  --color-navy-900: #0c1a2e;
+  --color-navy-850: #10213a;
+  --color-navy-800: #162a48;
+  --color-navy-700: #22385c;
+  --color-navy-400: #8a9bb8;
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-raised: 0 4px 16px rgb(15 23 42 / 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-100/70 text-slate-800 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Visible keyboard focus everywhere; mouse clicks do not show the ring. In the base layer so a component can
+   replace it with its own focus treatment (e.g. the chat box rings its whole container instead). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes bg-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.typing-dot { animation: bg-pulse 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgb(226 232 240) 0px, rgb(241 245 249) 120px, rgb(226 232 240) 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot, .skeleton { animation: none; }
+}
+
+/* Thin, quiet scrollbars in panels. */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(203 213 225) transparent; }
+.scroll-dark { scrollbar-width: thin; scrollbar-color: var(--color-navy-700) transparent; }

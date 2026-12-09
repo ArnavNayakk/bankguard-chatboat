@@ -1,0 +1,128 @@
+// Response fixtures copied from real API responses (shape and values), trimmed to what the tests need.
+
+import type { AgentResponse } from '../types/api'
+
+export const lateFeeAnswer: AgentResponse = {
+  request_id: 'req0123456789abcdef',
+  conversation_id: 'conv-1',
+  trace_id: 'trace-1',
+  status: 'completed',
+  behaviour: 'answer',
+  intent: 'POLICY_INFO',
+  answer:
+    'The late payment fee is 500 for a balance up to 10,000 and 1,000 for a balance above 10,000. Your current statement balance on record is 61,000, so if a late fee were charged on that balance it would be 1,000.',
+  claims: [
+    {
+      claim_id: 'c1',
+      kind: 'fact',
+      evidence_ids: ['POL-FEE-007#L8', 'POL-FEE-007#L9'],
+      text: 'The late payment fee is 500 for a balance up to 10,000 and 1,000 for a balance above 10,000.',
+    },
+    {
+      claim_id: 'c2',
+      kind: 'calculation',
+      evidence_ids: ['ACCT:statement_balance', 'CALC:1', 'POL-FEE-007#L8', 'POL-FEE-007#L9'],
+      text: 'Your current statement balance on record is 61,000, so if a late fee were charged on that balance it would be 1,000.',
+    },
+  ],
+  citations: [
+    {
+      source_type: 'policy',
+      evidence_id: 'POL-FEE-007#L8',
+      document_id: 'POL-FEE-007',
+      title: 'Fees and Charges Schedule',
+      version: '5.1',
+      effective_date: '2026-04-01',
+      section: '',
+      line_start: 8,
+      line_end: 8,
+      quote: '| Late payment, balance up to 10,000 | 500 |',
+      trust_status: 'authoritative',
+      origin: 'retrieved',
+      restricted: false,
+    },
+    {
+      source_type: 'policy',
+      evidence_id: 'POL-FEE-007#L9',
+      document_id: 'POL-FEE-007',
+      title: 'Fees and Charges Schedule',
+      version: '5.1',
+      effective_date: '2026-04-01',
+      section: '',
+      line_start: 9,
+      line_end: 9,
+      quote: '| Late payment, balance above 10,000 | 1,000 |',
+      trust_status: 'authoritative',
+      origin: 'retrieved',
+      restricted: false,
+    },
+    {
+      source_type: 'account_field',
+      evidence_id: 'ACCT:statement_balance',
+      field: 'statement_balance',
+      label: 'Statement balance',
+      value: '61,000',
+      restricted: false,
+      tool: 'get_account_state',
+    },
+    {
+      source_type: 'calculation',
+      evidence_id: 'CALC:1',
+      operation: 'late_fee_tier',
+      expression: 'tier for balance 61,000',
+      inputs: ['ACCT:statement_balance', 'POL-FEE-007#L8', 'POL-FEE-007#L9'],
+      result: '1,000',
+    },
+  ],
+  reason_code: null,
+  reason_codes: [],
+  service_request: null,
+  missing_information: [],
+  guidance: [],
+  notices: [],
+  suggestions: [
+    { text: 'What is my minimum amount due?', kind: 'question' },
+    { text: "What interest applies if I don't pay in full?", kind: 'question' },
+  ],
+  model_mode: 'mock',
+  created_at: '2026-12-08T05:00:00',
+}
+
+export const disputeTicket: AgentResponse = {
+  ...lateFeeAnswer,
+  request_id: 'req-dispute-0001',
+  behaviour: 'raise_request',
+  intent: 'SERVICE_REQUEST',
+  answer:
+    'I have raised a transaction dispute request SR-R42F7Q8Y2K in the DISPUTES queue. The service level for the DISPUTES queue is 2 working days.\n\nThis is a simulated service request in a demo system. Raising it does not itself block a card, change a limit, reverse a fee or resolve the issue.\n\nIf you also want your card blocked, tell me and I will raise a card block request.',
+  claims: [
+    { claim_id: 'a1', kind: 'action', evidence_ids: ['TOOL:raise_service_request', 'POL-SVC-006#L6'], text: 'I have raised a transaction dispute request SR-R42F7Q8Y2K in the DISPUTES queue.' },
+    { claim_id: 'a2', kind: 'fact', evidence_ids: ['POL-SVC-006#L6', 'TOOL:raise_service_request'], text: 'The service level for the DISPUTES queue is 2 working days.' },
+  ],
+  citations: [
+    { source_type: 'tool_result', evidence_id: 'TOOL:raise_service_request', tool: 'raise_service_request', request_id: 'SR-R42F7Q8Y2K', queue: 'DISPUTES', sla_hours: 16 },
+    {
+      source_type: 'policy',
+      evidence_id: 'POL-SVC-006#L6',
+      document_id: 'POL-SVC-006',
+      title: 'Service Request Routing',
+      version: '1.9',
+      effective_date: '2026-03-10',
+      section: '',
+      line_start: 6,
+      line_end: 6,
+      quote: '- Transaction dispute -> DISPUTES, SLA 2 working days',
+      trust_status: 'authoritative',
+      origin: 'retrieved',
+      restricted: false,
+    },
+  ],
+  service_request: { request_id: 'SR-R42F7Q8Y2K', queue: 'DISPUTES', sla_hours: 16, sla_policy_text: '2 working days', replayed: false, simulated: true },
+  missing_information: ['transaction date and amount'],
+  notices: ['This is a simulated service request in a demo system. Raising it does not itself block a card, change a limit, reverse a fee or resolve the issue.'],
+  guidance: ['If you also want your card blocked, tell me and I will raise a card block request.'],
+  suggestions: [
+    { text: 'Yes, please block my card too', kind: 'action' },
+    { text: 'How long does a dispute take to resolve?', kind: 'question' },
+  ],
+}

@@ -1,0 +1,43 @@
+{
+  "governance_version": "gov-2026-12-07.1",
+  "description": "Governed dependency mapping and precedence. 'explicit' references are written in the source text; 'governed' dependencies are a policy-owner mapping recorded here because the source text does not cross-reference them.",
+  "dependencies": {
+    "limit": {
+      "mandatory": ["POL-CRD-001", "POL-CRD-002", "POL-CRD-003", "POL-CRD-011", "POL-CON-004", "POL-KYC-008", "POL-SVC-005", "POL-GOV-009"],
+      "basis": {
+        "POL-CRD-001": "primary limit-increase policy",
+        "POL-CRD-002": "governed: income assessment needed for CRD-001 s.2",
+        "POL-CRD-003": "explicit: referenced by POL-CRD-002 L9-10; overrides CRD-001 s.2 for thin-file",
+        "POL-CRD-011": "explicit: references POL-CRD-001 s.3 (L8-9)",
+        "POL-CON-004": "explicit: referenced by POL-CRD-001 L19",
+        "POL-KYC-008": "governed: KYC-008 L7 forbids increases while re-KYC overdue",
+        "POL-SVC-005": "governed: SVC-005 L9 forbids increases while a dispute is open",
+        "POL-GOV-009": "explicit: referenced by POL-CRD-001 L25"
+      }
+    },
+    "routing": {
+      "mandatory": ["POL-SVC-006"],
+      "basis": {"POL-SVC-006": "governed: every service request is routed by SVC-006"}
+    },
+    "dispute": {
+      "mandatory": ["POL-SVC-005", "POL-SVC-006"],
+      "basis": {"POL-SVC-005": "dispute timelines", "POL-SVC-006": "DISPUTES queue and SLA"}
+    },
+    "adverse_action": {
+      "mandatory": ["POL-GOV-009"],
+      "basis": {"POL-GOV-009": "approved reason codes and disclosure limits"}
+    }
+  },
+  "precedence": [
+    {
+      "id": "PREC-001",
+      "topic": "minimum interval after a previous limit increase",
+      "prevailing": {"document_id": "POL-CRD-001", "section": "3. Mandatory declines", "line_start": 21, "line_end": 21, "value": "6 months"},
+      "superseded": {"document_id": "POL-CRD-011", "line_start": 7, "line_end": 8, "value": "3 months"},
+      "basis": {"document_id": "POL-CRD-011", "line_start": 8, "line_end": 9, "quote": "Where the\ntwo conflict, POL-CRD-001 prevails until this document is next revised."},
+      "note": "POL-CRD-011 is newer (20-Apr-2026) than POL-CRD-001 (01-Apr-2026); recency does not override the explicit precedence statement.",
+      "affects": "CRD001.S3.RECENT_INCREASE"
+    }
+  ],
+  "unresolved_conflicts": []
+}

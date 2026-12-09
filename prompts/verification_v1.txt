@@ -1,0 +1,12 @@
+Decide whether the CLAIM is fully supported by the EVIDENCE. Numbers, amounts, dates and conditions must
+match exactly. A claim that adds anything not in the evidence is NOT supported.
+
+<claim>
+$claim
+</claim>
+
+<evidence>
+$evidence
+</evidence>
+
+Return JSON: {"supported": true|false, "reason": "short reason"}

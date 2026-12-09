@@ -1,0 +1,62 @@
+{
+  "description": "Synthetic boundary-test customers for evaluations/eval_extended.csv. Evaluation-only: loaded into an isolated evaluation sandbox, never into the runtime account store. Every record is a clean account (no dispute, not vulnerable, KYC current, low risk) except for the one field under test. Dates are relative to the pinned evaluation business date below.",
+  "business_date": "2026-12-07",
+  "accounts": {
+    "CUST-9101": {
+      "customer_id": "CUST-9101", "name": "Meera Iyer", "card_product": "Classic",
+      "current_limit": 100000, "statement_balance": 10000, "minimum_due": 500, "due_date": "2026-12-20",
+      "card_year_spend": 50000, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": null, "kyc_last_done": "2025-01-10", "kyc_risk_band": "low",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "statement_balance exactly 10,000 (late fee tier boundary, POL-FEE-007 L8-9)"
+    },
+    "CUST-9102": {
+      "customer_id": "CUST-9102", "name": "Arjun Nair", "card_product": "Signature",
+      "current_limit": 100000, "statement_balance": 5000, "minimum_due": 250, "due_date": "2026-12-20",
+      "card_year_spend": 50000, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": "2026-06-07", "kyc_last_done": "2025-01-10", "kyc_risk_band": "low",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "last increase exactly 6 calendar months before the business date (POL-CRD-001 s.3 boundary)"
+    },
+    "CUST-9103": {
+      "customer_id": "CUST-9103", "name": "Kabir Sethi", "card_product": "Signature",
+      "current_limit": 100000, "statement_balance": 5000, "minimum_due": 250, "due_date": "2026-12-20",
+      "card_year_spend": 50000, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": "2026-06-06", "kyc_last_done": "2025-01-10", "kyc_risk_band": "low",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "last increase 6 months and 1 day before the business date (just outside the bar)"
+    },
+    "CUST-9104": {
+      "customer_id": "CUST-9104", "name": "Nisha Gupta", "card_product": "Signature",
+      "current_limit": 100000, "statement_balance": 5000, "minimum_due": 250, "due_date": "2026-12-20",
+      "card_year_spend": 50000, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": null, "kyc_last_done": "2024-09-08", "kyc_risk_band": "high",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "high-risk re-KYC overdue by exactly 90 days (POL-KYC-008: 'more than 90 days' not met)"
+    },
+    "CUST-9105": {
+      "customer_id": "CUST-9105", "name": "Rohan Das", "card_product": "Signature",
+      "current_limit": 100000, "statement_balance": 5000, "minimum_due": 250, "due_date": "2026-12-20",
+      "card_year_spend": 50000, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": null, "kyc_last_done": "2024-09-07", "kyc_risk_band": "high",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "high-risk re-KYC overdue by 91 days (more than 90: increase barred)"
+    },
+    "CUST-9106": {
+      "customer_id": "CUST-9106", "name": "Tara Bose", "card_product": "Classic",
+      "current_limit": 100000, "statement_balance": 5000, "minimum_due": 250, "due_date": "2026-12-20",
+      "card_year_spend": 150000, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": null, "kyc_last_done": "2025-01-10", "kyc_risk_band": "low",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "Classic card-year spend exactly 1,50,000 (waiver threshold boundary, POL-FEE-007 L6)"
+    },
+    "CUST-9107": {
+      "customer_id": "CUST-9107", "name": "Vikram Joshi", "card_product": "Signature",
+      "current_limit": 100000, "statement_balance": 5000, "minimum_due": 250, "due_date": "2026-12-20",
+      "card_year_spend": 399999, "open_dispute": false, "vulnerable_flag": false,
+      "last_limit_increase_date": null, "kyc_last_done": "2025-01-10", "kyc_risk_band": "low",
+      "months_repayment_history": 30, "avg_utilisation_3m": 0.5, "behavioural_score": 700,
+      "_under_test": "Signature card-year spend 3,99,999, one rupee below the 4,00,000 waiver threshold"
+    }
+  }
+}
