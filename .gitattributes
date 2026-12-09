@@ -2,3 +2,6 @@
 # registry hashes the policy files). Git must never convert its line endings, or a Linux checkout of a file
 # committed from Windows (e.g. the CRLF eval_seed.csv) no longer matches its recorded hash.
 data/** -text
+
+# Shell scripts run on Linux servers: always LF, even when committed from Windows.
+*.sh text eol=lf
