@@ -94,6 +94,7 @@ class EvalJobs:
                 self.settings, suite=suite, mode=mode, case_ids=case_ids, repeat=repeat, out_root=self.runs_dir,
                 run_id=run_id, progress=self._progress))
             status, summary, artifact = "completed", result["summary"], result["artifact_dir"]
+            self._gate(result)
             with self.db.session() as s:
                 for c in result["cases"]:
                     s.add(EvaluationCaseResult(run_id=run_id, case_id=c["case_id"], status=c["status"],
@@ -110,6 +111,17 @@ class EvalJobs:
                         artifact
                     row.error, row.finished_at, row.progress = error, utcnow(), self.state.get("progress", 0)
             self.state.update(status=status, error=error, finished_at=utcnow().isoformat())
+
+    @staticmethod
+    def _gate(result: dict[str, Any]) -> None:
+        """Gate the finished run exactly as `python -m app.evaluation.gate --run <id>` would. A gate that
+        cannot be evaluated leaves the run ungated (shown as "not evaluated"); it never fails the run."""
+        from app.evaluation.gate import load_thresholds, write_gate
+
+        try:
+            write_gate(result, Path(result["artifact_dir"]), load_thresholds())
+        except (OSError, ValueError, KeyError):
+            log.exception("release gate could not be evaluated for run %s", result.get("run_id"))
 
     # ------------------------------------------------------------------ results
     def list_runs(self, limit: int = 50) -> dict[str, Any]:

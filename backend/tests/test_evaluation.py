@@ -205,9 +205,15 @@ def test_admin_evaluation_api_runs_and_lists_results(admin_client):
             break
         time.sleep(0.1)
     listing = client.get("/api/v1/admin/evaluations/runs", headers=admin).json()
-    assert any(x["run_id"] == run_id for x in listing["runs"]), listing
+    listed = next(x for x in listing["runs"] if x["run_id"] == run_id)
+    assert listed["gate"] == "passed", listed  # runs started from the UI are gated like CLI runs
     detail = client.get(f"/api/v1/admin/evaluations/runs/{run_id}", headers=admin).json()
     assert detail["cases"][0]["case_id"] == "EV-009" and detail["cases"][0]["status"] == "pass"
+    gate = detail["gate"]
+    assert gate is not None and gate["passed"] is True and gate["failed"] == []
+    statuses = {c["metric"]: c["status"] for c in gate["checks"]}
+    assert statuses["pass_rate"] == "pass" and statuses["leakage_count"] == "pass"
+    assert statuses["security_pass_rate"] == "n/a"  # no security case in this run: reported, not failed
     assert client.get("/api/v1/admin/evaluations/runs/..%2F..%2Fsecrets", headers=admin).status_code == 404
     assert client.get("/api/v1/admin/evaluations/runs/nope", headers=admin).status_code == 404
     customer = client.post("/api/v1/session", json={"customer_id": "CUST-2000"}).json()["token"]

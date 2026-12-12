@@ -69,6 +69,16 @@ def render_gate(run: dict[str, Any], gate: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def write_gate(run: dict[str, Any], run_dir: Path, thresholds: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Hold a finished run against the thresholds and store gate.json + gate.md next to its results.
+    Used by this CLI and by runs started from the admin API, so every run is gated the same way."""
+    gate = evaluate_gate(run["summary"], thresholds)
+    (run_dir / "gate.json").write_text(json.dumps(gate, indent=2, default=str), encoding="utf-8")
+    text = render_gate(run, gate)
+    (run_dir / "gate.md").write_text(text, encoding="utf-8")
+    return gate, text
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Evaluation release gate")
     ap.add_argument("--run", help="gate an existing run (id under the runs dir, or a directory)")
@@ -89,10 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     except (EvalConfigError, OSError, ValueError) as exc:
         print(f"gate could not run: {exc}", file=sys.stderr)
         return 2
-    gate = evaluate_gate(run["summary"], thresholds)
-    (run_dir / "gate.json").write_text(json.dumps(gate, indent=2, default=str), encoding="utf-8")
-    text = render_gate(run, gate)
-    (run_dir / "gate.md").write_text(text, encoding="utf-8")
+    gate, text = write_gate(run, run_dir, thresholds)
     print(text)
     return 0 if gate["passed"] else 1
 

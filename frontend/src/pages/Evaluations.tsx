@@ -242,7 +242,9 @@ function RunDetail({ runId }: { runId: string }) {
             </ul>
           ) : (
             <p className="text-sm text-slate-500">
-              The gate is evaluated by <code>python -m app.evaluation.gate</code> (CI does this on every change).
+              No gate result is stored for this run. Runs are gated automatically when they finish; an older
+              run can be gated with <code>python -m app.evaluation.gate --run {r.run_id}</code>. CI gates every
+              change.
             </p>
           )}
         </Card>
