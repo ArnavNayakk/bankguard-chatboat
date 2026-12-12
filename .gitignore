@@ -2,7 +2,6 @@
 /02_GenAI_LLM_Engineer/
 /*.pdf
 /*.docx
-/BANKGUARD_MASTER_PROMPT.md
 
 # --- secrets ---
 .env
@@ -41,6 +40,5 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/e2e/.state/
 
-# --- local working notes and server deploy state (not published) ---
-/PROGRESS.md
+# --- server deploy state (written by scripts/deploy_ec2.sh on the instance) ---
 /.deployed-sha

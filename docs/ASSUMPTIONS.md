@@ -83,8 +83,9 @@ Consequences:
   use OIDC/SSO + RBAC (documented gap).
 - Live LLM runs use local Ollama (`qwen2.5:3b-instruct`) because no cloud API keys are available.
   Primary and secondary on the same Ollama host share a failure domain — documented limitation.
-- The supplied data is copied into `data/` so the repository runs standalone; whether to include it
-  in a pushed repository is the owner's decision (brief rule 4: "do not send it anywhere it does not
-  need to go"). Recommend a private repository.
-- No recruiter document was supplied to this workspace; recruiter requirements are taken from the
-  master prompt's restatement and could not be verified against an original.
+- The supplied data is copied into `data/` because the agent cannot run without it, and
+  `scripts/verify_sources.py` checks it byte for byte against `data/SOURCE_MANIFEST.json`. It is the
+  synthetic set from the brief and is used nowhere else (brief rule 4: "do not send it anywhere it does
+  not need to go").
+- Requirements are taken from the assessment brief. Where the brief is silent, the assumption made is
+  written down in this file.

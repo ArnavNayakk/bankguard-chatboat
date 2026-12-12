@@ -169,14 +169,16 @@ exercised by a test.
    every unit test and evaluation pins the date. → Now a pinned dependency, and an unknown zone fails at
    startup. → `test_unpinned_clock_*` and the E2E suite (which uses the real clock) cover it.
 
-30. **The CI workflow has never run on GitHub.** `.github/workflows/ci.yml` was written and every command in
-   it was executed locally:
-   - lint, tests, pip-audit and the source check;
-   - the gate, plus the injected-leak self-test;
-   - npm audit, typecheck, tests and build;
-   - Playwright;
-   - both Docker builds.
+30. **The CI/CD pipeline has a short history.** Every CI command had passed locally on Windows, yet the
+   first GitHub runs failed three times on runner differences:
+   - git converted a supplied data file's line endings, so its hash no longer matched the manifest (fixed
+     with `.gitattributes`);
+   - plain `pytest` could not import the test helpers (fixed with `pythonpath`);
+   - Linux fonts made one phone-width card overflow by 3 px (fixed in the card layout).
 
-   Nothing was pushed, because that needs the owner's permission. → Runner differences (Linux paths,
-   first-run model download, Playwright system dependencies) are unproven. → The first push will show
-   them. → Push to a private repository and fix any runner-specific failures before relying on the badge.
+   All five CI jobs now pass on GitHub. CD (`.github/workflows/cd.yml`) has deployed to one EC2 instance,
+   and its rollback was tested only in a Linux container standing in for the instance. → A runner, OS or
+   server difference not yet met can still break a build or a deploy. → The Actions tab shows every run, and
+   `scripts/deploy_ec2.sh` fails the run and rolls back when the new version is not healthy. → Run CD
+   against a disposable instance with a deliberately broken release before trusting the rollback in
+   production.

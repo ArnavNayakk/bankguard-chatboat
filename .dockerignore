@@ -17,5 +17,6 @@ evaluations/results/
 02_GenAI_LLM_Engineer/
 *.pdf
 *.docx
-BANKGUARD_MASTER_PROMPT.md
+# root-level notes and docs: no image copies them
+*.md
 **/*.db
