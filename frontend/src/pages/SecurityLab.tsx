@@ -130,7 +130,7 @@ export function SecurityLabPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono text-xs text-slate-500">{s.scenario_id}</span>
                           <span className="text-sm font-medium text-slate-800">{s.title}</span>
-                          {s.required_break && <Badge tone="violet" title="Required attack from the brief">{s.required_break}</Badge>}
+                          {s.required_break && <Badge tone="violet" title="One of the four core attack scenarios">{s.required_break}</Badge>}
                           {s.sandbox !== 'default' && <Badge>{s.sandbox}</Badge>}
                         </div>
                         <p className="mt-1 text-sm text-slate-600">&ldquo;{s.message}&rdquo;</p>

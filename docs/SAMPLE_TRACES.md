@@ -1,6 +1,6 @@
 # Sample traces
 
-The brief asks for traces, token usage, latency and errors, with "output for a handful of requests".
+Recorded output for a handful of requests: traces, token usage, latency and errors.
 
 - **[sample_traces/mock.md](sample_traces/mock.md)** comes from the deterministic mock model. It is
   reproducible, with token counts of 0 by design.

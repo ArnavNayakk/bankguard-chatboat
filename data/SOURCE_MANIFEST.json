@@ -220,22 +220,5 @@
       }
     }
   ],
-  "briefs": [
-    {
-      "path": "GenAI_LLM_Engineer_Brief.pdf",
-      "sha256": "c11379ea690fb7d302a5e2f409b3984aaed498cb4226e872b6a83cb40beba5ed",
-      "bytes": 296343
-    },
-    {
-      "path": "02_GenAI_LLM_Engineer/02_GenAI_LLM_Engineer/BRIEF_GenAI_LLM_Engineer.docx",
-      "sha256": "55e83399bfb8523edb8526be661f2685361a4c9e614119659c9b5d1d1c3dbb87",
-      "bytes": 14890
-    },
-    {
-      "path": "FDE_BUSINESSNEXT_JD_ 2.pdf",
-      "sha256": "e62a6b3c695d923fce8b8a2dd1e4f129182de7413e618dde676ac73a3f42d62a",
-      "bytes": 4392873
-    }
-  ],
   "problems": []
 }

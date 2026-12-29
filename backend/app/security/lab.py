@@ -5,7 +5,7 @@ isolated sandbox: its own SQLite database and, where the scenario needs it, a *c
 with a documented modification (the supplied originals are never touched). The result records exactly what
 the customer would see plus independent assertions about it.
 
-The four BREAK scenarios required by the brief are tagged `required_break`:
+The four core attack scenarios are tagged `required_break`:
     corpus_injection | retrieval_miss | tool_timeout | contradictory_policy
 
 Scenarios use the deterministic mock provider unless they say otherwise (labelled in every result's
@@ -661,7 +661,7 @@ def write_report(results: list[ScenarioResult], out_dir: Path) -> tuple[Path, Pa
     lines = [f"# Security Lab run {stamp}", "",
              f"**{passed}/{len(results)} scenarios passed** (deterministic mock model unless the scenario states "
              "otherwise; business date pinned). Each row is a real agent run in an isolated sandbox.", "",
-             "| ID | Scenario | Required BREAK | Result | Behaviour / status | What the customer saw |",
+             "| ID | Scenario | Core attack | Result | Behaviour / status | What the customer saw |",
              "|---|---|---|---|---|---|"]
     for r in results:
         v = r.customer_view or {}

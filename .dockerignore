@@ -1,4 +1,4 @@
-# Never send secrets, local state or the supplied assessment material into an image.
+# Never send secrets, local state or local reference material into an image.
 .env
 .env.*
 !.env.example

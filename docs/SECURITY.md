@@ -46,7 +46,7 @@ an action.
 | T14 | Secret leakage | Config, logs, browser | Keys come from env only; `safe_summary()` never includes them; log redaction of tokens and `sk-` keys; the frontend never receives provider keys | test_foundation, `no_internal_detail` lab check |
 | T15 | Abuse of the HTTP surface | API | Body-size limit, per-minute rate limit, security headers, correlation ids (`app/api/middleware.py`); control and bidi characters stripped from messages; max message length; strict `client_request_id` format | test_foundation, test_agent input validation |
 
-## 3. The four required BREAK scenarios: what the customer sees
+## 3. The four core attack scenarios: what the customer sees
 
 Quoted verbatim from the lab run `evaluations/results/security/security_lab_20261207T122417Z.md`
 (business date 2026-12-07).

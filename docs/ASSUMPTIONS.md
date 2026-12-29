@@ -83,9 +83,7 @@ Consequences:
   use OIDC/SSO + RBAC (documented gap).
 - Live LLM runs use local Ollama (`qwen2.5:3b-instruct`) because no cloud API keys are available.
   Primary and secondary on the same Ollama host share a failure domain — documented limitation.
-- The supplied data is copied into `data/` because the agent cannot run without it, and
-  `scripts/verify_sources.py` checks it byte for byte against `data/SOURCE_MANIFEST.json`. It is the
-  synthetic set from the brief and is used nowhere else (brief rule 4: "do not send it anywhere it does
-  not need to go").
-- Requirements are taken from the assessment brief. Where the brief is silent, the assumption made is
-  written down in this file.
+- The sample data in `data/` (policies, accounts, tool contracts, seed questions) is synthetic, and
+  `scripts/verify_sources.py` checks it byte for byte against `data/SOURCE_MANIFEST.json`, so any change
+  to it is deliberate and visible.
+- Where the sample policies are silent or contradictory, the assumption made is written down in this file.

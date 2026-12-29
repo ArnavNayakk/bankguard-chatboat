@@ -1,5 +1,5 @@
 // End-to-end: real browser, real UI, real backend (deterministic mock model). Each test checks behaviour a
-// reviewer would demo: a grounded, cited answer; a raised ticket that shows up in the request list; the
+// user would try: a grounded, cited answer; a raised ticket that shows up in the request list; the
 // admin trace for that same request; and the server-side authorization boundary.
 
 import { expect, test, type Page } from '@playwright/test'

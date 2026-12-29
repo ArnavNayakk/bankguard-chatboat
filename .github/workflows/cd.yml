@@ -1,8 +1,7 @@
 # Continuous deployment to an AWS EC2 instance over SSH (docs/DEPLOY_EC2.md).
 #
-# Runs only after the `ci` workflow succeeded on main, so every deployed commit has passed lint, tests,
-# the evaluation gate, its self-test, frontend checks, E2E and the Docker builds. It can also be run by hand
-# (Actions -> cd -> Run workflow) to redeploy, or to roll back to an earlier commit.
+# Manual only: Actions -> cd -> Run workflow. Pushes to main run CI but never deploy on their own. Deploy a
+# commit whose `ci` run is green (empty input = latest main), or enter an earlier SHA to roll back.
 #
 # What it does: SSH to the instance's public IP, clone the repository on first use (or fetch), check out
 # the verified commit, and run scripts/deploy_ec2.sh, which runs `docker compose up -d --build`,
@@ -18,10 +17,6 @@
 name: cd
 
 on:
-  workflow_run:
-    workflows: [ci]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       commit:
@@ -39,7 +34,6 @@ concurrency:
 jobs:
   deploy:
     name: deploy to EC2
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment: production # add required reviewers on this environment for a manual approval step
     timeout-minutes: 30
@@ -62,10 +56,9 @@ jobs:
         id: rev
         env:
           INPUT_SHA: ${{ inputs.commit }}
-          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
           APP_DIR: ${{ vars.EC2_APP_DIR }}
         run: |
-          sha="${INPUT_SHA:-${RUN_SHA:-$GITHUB_SHA}}"
+          sha="${INPUT_SHA:-$GITHUB_SHA}"
           [[ "$sha" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::commit must be a commit SHA"; exit 1; }
           dir="${APP_DIR:-bankguard}"
           [[ "$dir" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::EC2_APP_DIR has unexpected characters"; exit 1; }

@@ -1,7 +1,8 @@
 # Deploying BankGuard AI on AWS EC2 (Docker Compose + CD over SSH)
 
 The app runs on one EC2 instance with the same `docker compose` stack used locally. After a one-time setup,
-every push to `main` that passes CI is deployed automatically by `.github/workflows/cd.yml`:
+a deployment is started by hand from GitHub (**Actions → cd → Run workflow**) and `.github/workflows/cd.yml`
+does the rest. Pushes to `main` run CI only; they never deploy on their own.
 
 1. SSH to the instance's public IP.
 2. Clone the repository on first use, or fetch.
@@ -15,8 +16,8 @@ Secrets stay in `.env` on the instance and never pass through GitHub.
 
 ## Before you start
 
-- **Who can reach it.** The brief asks not to spread the supplied data, and the app has a demo identity
-  picker, not real sign-in. Open the web ports to your own IP first.
+- **Who can reach it.** The app has a demo identity picker, not real sign-in. Open the web ports to your
+  own IP first.
 - **Model.** Keep the default deterministic **mock** model. It needs no key, and nothing leaves the instance.
 
 ## 1. Launch the instance (AWS Console → EC2 → Launch instance)
@@ -63,7 +64,7 @@ bash scripts/deploy_ec2.sh "$(git rev-parse HEAD)"   # build, start, health-chec
 Open `http://<ELASTIC_IP>`. `demo` keeps the customer picker, Evaluations and the Security Lab on;
 `production` switches them off on purpose.
 
-## 4. Turn on continuous deployment
+## 4. Set up deployment from GitHub
 
 On your PC (PowerShell), create a **dedicated deploy key**. It is separate from your own key, so it can be
 revoked on its own.
@@ -96,7 +97,8 @@ Until `EC2_HOST` and `EC2_SSH_KEY` exist, the `cd` workflow skips itself with a 
 
 ## 5. Using it
 
-- **Release:** push or merge to `main`. When `ci` passes, `cd` deploys that exact commit.
+- **Release:** make sure `ci` is green on `main`, then Actions → `cd` → *Run workflow* (commit left empty
+  deploys the latest `main`).
 - **Roll back:** Actions → `cd` → *Run workflow*, and enter an earlier commit SHA.
 - **On the instance:**
   - `cat ~/bankguard/.deployed-sha` shows what is live;
@@ -147,5 +149,6 @@ Then run `bash scripts/deploy_ec2.sh "$(git rev-parse HEAD)"`. Caddy obtains and
   - A good commit deploys healthy and is recorded.
   - A deliberately broken commit (the backend exits at start) is detected, **rolled back** to the good
     commit, which comes back healthy, and the run exits non-zero so the GitHub job turns red.
-- **Not verified:** the real EC2 instance, the security group, and SSH from GitHub's runners. The first real
-  run may need small environment-specific fixes.
+- **Verified on AWS:** deployments from GitHub Actions to a real EC2 instance (Ubuntu 24.04), with the app
+  health-checked from outside afterwards.
+- **Not verified:** the optional HTTPS setup (section 6).

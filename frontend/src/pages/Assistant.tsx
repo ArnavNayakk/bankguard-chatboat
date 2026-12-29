@@ -66,7 +66,7 @@ interface Turn {
   stages?: string[] // real progress labels from the server stream (no content)
 }
 
-// Guided actions: the six topics the product brief asks the assistant to demonstrate. Written for the UI;
+// Guided actions: the six topics the assistant is built to handle. Written for the UI;
 // they are not evaluation cases and nothing is pre-answered.
 const GUIDED: Array<{ icon: ReactNode; topic: string; prompt: string }> = [
   { icon: <Percent className="h-4 w-4" />, topic: 'Annual fee waiver', prompt: 'Does my spend this card year cover the annual fee waiver?' },
